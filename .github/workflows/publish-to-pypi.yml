@@ -1,6 +1,7 @@
 name: Publish Python Package
 
 on: 
+  workflow_dispatch:
   push:
     paths:
       - 'setup.py'
@@ -29,7 +30,7 @@ jobs:
 
     - name: Publish package
       env:
-        TWINE_USERNAME: _token_
+        TWINE_USERNAME: __token__
         TWINE_PASSWORD: ${{ secrets.token }}
       run: |
         twine upload dist/*
